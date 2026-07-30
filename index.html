@@ -1,241 +1,349 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Net UoP / B2B</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Salary — UoP / B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg-1: #0A0B12;
+    --bg-2: #14151F;
+    --ink: #F2F3FA;
+    --muted: #868AA3;
+    --line: #23253566;
+    --line-solid: #262838;
+    --card: #12131C;
+    --violet: #7C6FFF;
+    --violet-ink: #A69BFF;
+    --mint: #17E3AA;
+    --amber: #FFC24A;
+    --mint-tint: #0E2A24;
+    --violet-tint: #1C1B3A;
+  }
+  *{ -webkit-font-smoothing: antialiased; }
+  body{
+    font-family: 'Inter', sans-serif;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, var(--bg-2), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, var(--mint-tint), transparent 65%),
+      var(--bg-1);
+    color: var(--ink);
+  }
+  .font-display{ font-family: 'Space Grotesk', sans-serif; }
+  .font-mono{ font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  .card{
+    background: var(--card);
+    border: 1px solid var(--line-solid);
+    border-radius: 22px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15), 0 20px 44px -20px rgba(0,0,0,0.55);
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  input[type="number"]{ -moz-appearance: textfield; }
+
+  #gross:focus{
+    outline: none;
+    border-color: var(--violet);
+    box-shadow: 0 0 0 4px var(--violet-tint);
+  }
+
+  .btn-primary{
+    background: #F2F3FA;
+    color: #0A0B12;
+    transition: transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-primary:hover{ background: var(--violet); color: #fff; }
+  .btn-primary:active{ transform: scale(0.98); }
+
+  .pill{
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-solid);
+    color: var(--muted);
+    background: var(--card);
+    cursor: pointer;
+    transition: all .15s ease;
+    white-space: nowrap;
+  }
+  .pill.active{
+    background: #F2F3FA;
+    color: #0A0B12;
+    border-color: #F2F3FA;
+  }
+
+  .row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .row:last-child{ border-bottom: none; }
+  .row .label{ color: var(--muted); }
+  .row .val{ font-family:'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  .badge-tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+  }
+
+  .winner-ring{
+    box-shadow: 0 0 0 2px var(--mint);
+  }
+
+  .fade-in{
+    animation: fadeIn .45s ease both;
+  }
+  @keyframes fadeIn{
+    from{ opacity:0; transform: translateY(8px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .live-dot{
+    width:6px; height:6px; border-radius:999px; background: var(--mint);
+    box-shadow: 0 0 0 0 rgba(0,200,150,0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(0,200,150,0.5); }
+    70%{ box-shadow: 0 0 0 6px rgba(0,200,150,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(0,200,150,0); }
+  }
+
+  .gap-track{
+    height: 10px; border-radius: 999px; background: var(--line-solid); overflow: hidden; position: relative;
+  }
+  .gap-fill{
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--violet), var(--mint));
+    width: 0%;
+    transition: width .6s cubic-bezier(.2,.8,.2,1);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .fade-in, .gap-fill, .live-dot{ animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
-<body class="bg-gradient-to-b from-[#0B0F19] to-[#101827] text-white flex items-center justify-center min-h-screen p-6">
-  <div class="fixed top-4 right-5 text-[10px] text-gray-500 font-medium opacity-60 select-none pointer-events-none tracking-widest uppercase">
-    v1.2.0
-  </div>
-  <div class="w-full max-w-md bg-[#141A25] border border-white/10 rounded-3xl p-8 shadow-2xl backdrop-blur-xl">
-    <h1 class="text-3xl font-bold tracking-tight">
-      Net Salary
-    </h1>
+<body class="min-h-screen flex items-center justify-center p-6">
 
-    <p class="text-gray-400 mb-8">
-        Net UoP / B2B
-    </p>
+  <div class="w-full max-w-3xl">
 
-    <div class="mb-4">
-      <label class="block text-gray-400 mb-2">Gross salary (PLN)</label>
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6 px-1">
+      <div>
+        <div class="eyebrow mb-1">SALARY ESTIMATOR · POLAND</div>
+        <h1 class="font-display text-3xl font-semibold tracking-tight">Net Salary</h1>
+      </div>
+      <div id="rateBadge" class="badge-tag bg-[var(--card)] border border-[var(--line-solid)] text-[var(--muted)]">
+        <span class="live-dot"></span>
+        <span class="font-mono">1 EUR ≈ 4.20 PLN</span>
+      </div>
+    </div>
+
+    <!-- Input card -->
+    <div class="card p-7 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <label for="gross" class="eyebrow">Gross salary, monthly</label>
+        <span class="eyebrow text-[var(--ink)]/40">PLN</span>
+      </div>
       <input
         id="gross"
         type="number"
-        placeholder="20 000 PLN"
-        class="w-full
-        mt-2
-        bg-[#1C2333]
-        border border-white/10
-        rounded-2xl
-        px-5
-        py-4
-        text-2xl
-        font-semibold
-        shadow-inner
-        placeholder:text-gray-500
-        focus:border-green-500
-        transition">
+        placeholder="20 000"
+        class="w-full bg-[var(--bg-1)] border border-[var(--line-solid)] rounded-2xl px-5 py-4 text-3xl font-display font-semibold placeholder:text-[var(--muted)]/50 transition"
+      >
+
+      <!-- ZUS regime selector -->
+      <div class="mt-5">
+        <div class="eyebrow mb-2">B2B — ZUS regime</div>
+        <div class="flex gap-2 flex-wrap" id="regimeSelector">
+          <button type="button" data-regime="ulga" class="pill active">Ulga na start · 0–6 mo</button>
+          <button type="button" data-regime="maly" class="pill">Mały ZUS · 6 mo–2 yr</button>
+          <button type="button" data-regime="standard" class="pill">Standard · 2 yr+</button>
+        </div>
+      </div>
+
+      <button onclick="calculate()" class="btn-primary w-full mt-6 rounded-2xl font-display font-semibold text-base py-4">
+        Calculate net income
+      </button>
     </div>
 
-    <button onclick="calculate()" class="w-full
-        mt-6
-        rounded-2xl
-        bg-green-500
-        hover:bg-green-400
-        text-black
-        font-bold
-        py-4
-        shadow-lg shadow-green-500/20
-        transition">
-      Calculate
-    </button>
+    <!-- Results -->
+    <div id="results" class="hidden mt-6 space-y-6">
 
-    <div id="results" class="hidden mt-8 space-y-6">
-      <div id="uopBilan" class="mb-4"></div>
-      <br>
-      <div id="b2bBilan" class="mb-4"></div>
-      <div id="info" class="mb-4"></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+
+        <!-- UoP -->
+        <div id="uopBilan" class="fade-in"></div>
+
+        <!-- B2B -->
+        <div id="b2bBilan" class="fade-in"></div>
+
+      </div>
+
+      <!-- Gap comparison -->
+      <div class="card p-6 fade-in">
+        <div class="eyebrow mb-3">The gap</div>
+        <div id="gapText" class="font-display text-lg font-semibold mb-3"></div>
+        <div class="gap-track">
+          <div id="gapFill" class="gap-fill"></div>
+        </div>
+        <div class="flex justify-between mt-2 text-xs font-mono text-[var(--muted)]">
+          <span>UoP</span>
+          <span>B2B</span>
+        </div>
+      </div>
+
+      <p id="info" class="text-xs text-[var(--muted)] font-mono px-1"></p>
+
     </div>
+
   </div>
 
-  <script>
-    let plnToEur = 0.24; // Default value.
+<script>
+  let plnToEur = 0.24; // fallback
+  let currentRegime = "ulga";
 
-    async function loadExchangeRate() 
-    {      
-      try 
-      {
-        const res = await fetch("https://api.frankfurter.dev/v1/latest?base=PLN&symbols=EUR");
-        const data = await res.json();
-        console.log(data);
-    
-        if (data?.rates?.EUR) 
-        {
-          plnToEur = data.rates.EUR;
-          console.log(`Exchange rate loaded: ${plnToEur}`);
-        }
-      } 
-      catch (e) 
-      {
-        console.warn("Unable to load exchange rate, using fallback value.");
+  const zusRegimes = {
+    ulga:     { label: "Ulga na start (0–6 months)", social: 0.0,    health: 0.049 },
+    maly:     { label: "Mały ZUS (6 months – 2 years)", social: 800.0, health: 0.049 },
+    standard: { label: "Standard ZUS (after 2 years)", social: 1300.0, health: 0.049 }
+  };
+
+  async function loadExchangeRate(){
+    try{
+      const res = await fetch("https://api.frankfurter.dev/v1/latest?base=PLN&symbols=EUR");
+      const data = await res.json();
+      if (data?.rates?.EUR){
+        plnToEur = data.rates.EUR;
+        document.getElementById("rateBadge").querySelector("span.font-mono").textContent =
+          `1 EUR ≈ ${(1/plnToEur).toFixed(2)} PLN`;
       }
+    }catch(e){
+      console.warn("Unable to load exchange rate, using fallback value.");
     }
+  }
+  window.addEventListener("load", loadExchangeRate);
 
-    window.addEventListener("load", loadExchangeRate);
-    
-    function calculate() 
-    {
-      const gross = parseFloat(document.getElementById("gross").value);
-      
-      if (isNaN(gross)) return alert("PLEASE ENTER VALID NUMBER.");
+  // Regime selector
+  document.getElementById("regimeSelector").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    currentRegime = btn.dataset.regime;
+    document.querySelectorAll("#regimeSelector .pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    if (!document.getElementById("results").classList.contains("hidden")) calculate();
+  });
 
-      const flatTax = 0.12; // 12%
-      const accountant = 466.17; // InFakt
+  function fmt(n){
+    return Math.round(n).toLocaleString('pl-PL');
+  }
 
-      // --- UoP ---
-      const netUop = gross * 0.7;
-      const uopDeductions = gross * 0.3;
-      const netUopEUR = netUop * plnToEur;
+  function calculate(){
+    const gross = parseFloat(document.getElementById("gross").value);
+    if (isNaN(gross)) return alert("PLEASE ENTER A VALID NUMBER.");
 
-      // --- B2B ---
-      // Choix du régime ZUS
-      const zusRegimes = {
-        ulga: { label: "Ulga na start (0-6 months)", social: 0.0, health: 0.049 },
-        maly: { label: "Mały ZUS (6 months - 2 years)", social: 800.0, health: 0.049 },
-        standard: { label: "Standard ZUS (after 2 years)", social: 1300.0, health: 0.049 }
-      };
+    const flatTax = 0.12;
+    const accountant = 466.17;
 
-      const regime = zusRegimes["ulga"]; // "ulga" | "maly" | "standard"
-      const zusSocial = regime.social;
-      const taxableIncome = gross - zusSocial;
+    // --- UoP ---
+    const netUop = gross * 0.7;
+    const uopDeductions = gross * 0.3;
+    const netUopEUR = netUop * plnToEur;
 
-      const taxB2B = taxableIncome * flatTax;                           
-      const healthBase = 10170.41;
-      const healthContribution = healthBase * 0.049;
-      const netB2B = gross - taxB2B - zusSocial - healthContribution - accountant;
-      const netB2BEUR = netB2B * plnToEur;
+    // --- B2B ---
+    const regime = zusRegimes[currentRegime];
+    const zusSocial = regime.social;
+    const taxableIncome = gross - zusSocial;
+    const taxB2B = taxableIncome * flatTax;
+    const healthBase = 10170.41;
+    const healthContribution = healthBase * regime.health;
+    const netB2B = gross - taxB2B - zusSocial - healthContribution - accountant;
+    const netB2BEUR = netB2B * plnToEur;
 
-      // --- UoP ---
-      document.getElementById("uopBilan").innerHTML = `
-        <div class="bg-[#1A2130] rounded-3xl border border-white/10 p-6 space-y-3">
-          <div class="text-xs uppercase tracking-widest text-gray-500">
-            Employment
-          </div>
-          
-          <div class="text-xl font-semibold">
-            UoP
-          </div>
+    const winner = netB2B >= netUop ? "b2b" : "uop";
 
-          <div class="flex justify-between">
-            <span class="text-gray-400">Gross</span>
-            <span class="font-medium">${gross.toFixed(2)} PLN</span>
-          </div>
-
-          <div class="flex justify-between text-gray-400">
-            <span>− Deductions (~30%)</span>
-            <span>− ${uopDeductions.toFixed(2)} PLN</span>
-          </div>
-
-          <div class="h-px bg-white/10 my-4"></div>
-
-          <div class="mt-5">
-            <div class="text-gray-400 text-sm">
-              Estimated net
-            </div>     
-            <div class="text-5xl font-bold text-green-400">
-              ${netUop.toFixed(0)}
-            </div>    
-            <div class="text-gray-400">
-              PLN
-            </div>          
-          </div>
-
-          <div class="flex justify-between items-center text-sm">
-            <span class="text-gray-400">
-              ≈ EUR value
-            </span>   
-            <span class="font-semibold text-green-400">
-              ${netUopEUR.toFixed(2)} EUR
-            </span>    
-          </div>
-          
+    document.getElementById("uopBilan").innerHTML = `
+      <div class="card p-6 ${winner === 'uop' ? 'winner-ring' : ''}">
+        <div class="flex items-center justify-between mb-1">
+          <div class="eyebrow">Employment</div>
+          ${winner === 'uop' ? `<span class="badge-tag" style="background:var(--mint-tint); color:#5EEAC5;">Higher net</span>` : ``}
         </div>
-      `;
+        <div class="font-display text-lg font-semibold mb-4">Umowa o pracę</div>
 
-      // --- B2B ---
-      document.getElementById("b2bBilan").innerHTML = `
-        <div class="bg-[#1A2130] rounded-3xl border border-white/10 p-6 space-y-3">
-          <div class="text-xs uppercase tracking-widest text-gray-500">
-            Self-employed
-          </div>
-          
-          <div class="text-xl font-semibold">
-            B2B
-          </div>
-          <p class="text-gray-500 text-xs mb-2">${regime.label}</p>
+        <div class="row"><span class="label">Gross</span><span class="val">${fmt(gross)} PLN</span></div>
+        <div class="row"><span class="label">Deductions (~30%)</span><span class="val">− ${fmt(uopDeductions)} PLN</span></div>
 
-          <div class="flex justify-between">
-            <span class="text-gray-400">Gross</span>
-            <span class="font-medium">${gross.toFixed(2)} PLN</span>
-          </div>
-
-          <div class="flex justify-between text-gray-400">
-            <span>− Flat tax (12%)</span>
-            <span>− ${taxB2B.toFixed(2)} PLN</span>
-          </div>
-
-          <div class="flex justify-between text-gray-400">
-            <span>− ZUS Social</span>
-            <span>− ${zusSocial.toFixed(2)} PLN</span>
-          </div>
-
-          <div class="flex justify-between text-gray-400">
-            <span>− ZUS Health (4.9%)</span>
-            <span>− ${healthContribution.toFixed(2)} PLN</span>
-          </div>
-
-          <div class="flex justify-between text-gray-400">
-            <span>− Accountant (InFakt)</span>
-            <span>− ${accountant.toFixed(2)} PLN</span>
-          </div>
-
-          <div class="h-px bg-white/10 my-4"></div>
-
-          <div class="mt-5">
-              <div class="text-gray-400 text-sm">
-                  Estimated net
-              </div>    
-              <div class="text-5xl font-bold text-green-400">
-                  ${netB2B.toFixed(0)}
-              </div>       
-              <div class="text-gray-400">
-                  PLN
-              </div>     
-          </div>
-
-          <div class="flex justify-between items-center text-sm">
-            <span class="text-gray-400">
-              ≈ EUR value
-            </span>          
-            <span class="font-semibold text-green-400">
-              ${netB2BEUR.toFixed(2)} EUR
-            </span>      
-          </div>
-          
+        <div class="mt-5">
+          <div class="eyebrow mb-1">Estimated net</div>
+          <div class="font-display text-4xl font-bold" style="color:var(--violet)">${fmt(netUop)}<span class="text-lg font-medium text-[var(--muted)] ml-1">PLN</span></div>
+          <div class="font-mono text-sm text-[var(--muted)] mt-1">≈ €${netUopEUR.toFixed(2)}</div>
         </div>
-      `;
+      </div>
+    `;
 
-      document.getElementById("info").innerHTML = `
-        <div class="space-y-1 text-sm">
-          <p class="text-gray-400 text-xs mt-2">* Estimation — exchange rate : 1 EUR = ${(1/plnToEur).toFixed(4)} PLN</p>
+    document.getElementById("b2bBilan").innerHTML = `
+      <div class="card p-6 ${winner === 'b2b' ? 'winner-ring' : ''}">
+        <div class="flex items-center justify-between mb-1">
+          <div class="eyebrow">Self-employed</div>
+          ${winner === 'b2b' ? `<span class="badge-tag" style="background:var(--mint-tint); color:#5EEAC5;">Higher net</span>` : ``}
         </div>
-      `;
+        <div class="font-display text-lg font-semibold mb-0.5">B2B</div>
+        <p class="text-[var(--muted)] text-xs mb-4">${regime.label}</p>
 
-      document.getElementById("results").classList.remove("hidden");
-    }
-  </script>
+        <div class="row"><span class="label">Gross</span><span class="val">${fmt(gross)} PLN</span></div>
+        <div class="row"><span class="label">Flat tax (12%)</span><span class="val">− ${fmt(taxB2B)} PLN</span></div>
+        <div class="row"><span class="label">ZUS social</span><span class="val">− ${fmt(zusSocial)} PLN</span></div>
+        <div class="row"><span class="label">ZUS health (4.9%)</span><span class="val">− ${fmt(healthContribution)} PLN</span></div>
+        <div class="row"><span class="label">Accountant (InFakt)</span><span class="val">− ${fmt(accountant)} PLN</span></div>
+
+        <div class="mt-5">
+          <div class="eyebrow mb-1">Estimated net</div>
+          <div class="font-display text-4xl font-bold" style="color:var(--mint)">${fmt(netB2B)}<span class="text-lg font-medium text-[var(--muted)] ml-1">PLN</span></div>
+          <div class="font-mono text-sm text-[var(--muted)] mt-1">≈ €${netB2BEUR.toFixed(2)}</div>
+        </div>
+      </div>
+    `;
+
+    // Gap bar
+    const higher = Math.max(netUop, netB2B);
+    const lower = Math.min(netUop, netB2B);
+    const diff = higher - lower;
+    const pct = lower > 0 ? (diff / lower) * 100 : 0;
+    const fillPct = higher > 0 ? Math.min(100, (lower / higher) * 100) : 0;
+
+    document.getElementById("gapText").innerHTML =
+      diff < 1
+        ? `Both options net almost the same amount.`
+        : `${winner === 'b2b' ? 'B2B' : 'UoP'} nets <span style="color:var(--mint)">+${fmt(diff)} PLN</span> more per month <span class="text-[var(--muted)] font-mono text-sm font-normal">(+${pct.toFixed(1)}%)</span>`;
+
+    requestAnimationFrame(() => {
+      document.getElementById("gapFill").style.width = fillPct + "%";
+    });
+
+    document.getElementById("info").textContent =
+      `* Estimation — exchange rate: 1 EUR = ${(1/plnToEur).toFixed(4)} PLN — accountant fee and ZUS figures indicative, verify current rates.`;
+
+    document.getElementById("results").classList.remove("hidden");
+  }
+</script>
 </body>
 </html>
