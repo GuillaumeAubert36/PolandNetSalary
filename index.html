@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
+
 <style>
   :root{
     --bg-1: #0A0B12;
@@ -24,7 +25,9 @@
     --mint-tint: #0E2A24;
     --violet-tint: #1C1B3A;
   }
+
   *{ -webkit-font-smoothing: antialiased; }
+
   body{
     font-family: 'Inter', sans-serif;
     background:
@@ -82,6 +85,7 @@
     transition: all .15s ease;
     white-space: nowrap;
   }
+
   .pill.active{
     background: #F2F3FA;
     color: #0A0B12;
@@ -121,6 +125,7 @@
     box-shadow: 0 0 0 0 rgba(0,200,150,0.6);
     animation: pulse 2s infinite;
   }
+
   @keyframes pulse{
     0%{ box-shadow: 0 0 0 0 rgba(0,200,150,0.5); }
     70%{ box-shadow: 0 0 0 6px rgba(0,200,150,0); }
@@ -130,6 +135,7 @@
   .gap-track{
     height: 10px; border-radius: 999px; background: var(--line-solid); overflow: hidden; position: relative;
   }
+
   .gap-fill{
     height: 100%; border-radius: 999px;
     background: linear-gradient(90deg, var(--violet), var(--mint));
@@ -142,6 +148,8 @@
   }
 </style>
 </head>
+
+
 <body class="min-h-screen flex items-center justify-center p-6">
 
   <div class="w-full max-w-3xl">
@@ -215,49 +223,62 @@
       <p id="info" class="text-xs text-[var(--muted)] font-mono px-1"></p>
 
     </div>
-
   </div>
 
 <script>
-  let plnToEur = 0.24; // fallback
+  let plnToEur = 0.24; // fallback value
   let currentRegime = "ulga";
 
-  const zusRegimes = {
-    ulga:     { label: "Ulga na start (0–6 months)", social: 0.0,    health: 0.049 },
+
+  const zusRegimes = 
+  {
+    ulga:     { label: "Ulga na start (0–6 months)", social: 0.0, health: 0.049 },
     maly:     { label: "Mały ZUS (6 months – 2 years)", social: 800.0, health: 0.049 },
     standard: { label: "Standard ZUS (after 2 years)", social: 1300.0, health: 0.049 }
   };
 
-  async function loadExchangeRate(){
-    try{
+
+  async function loadExchangeRate()
+  {
+    try
+    {
       const res = await fetch("https://api.frankfurter.dev/v1/latest?base=PLN&symbols=EUR");
       const data = await res.json();
-      if (data?.rates?.EUR){
+
+      if (data?.rates?.EUR)
+      {
         plnToEur = data.rates.EUR;
-        document.getElementById("rateBadge").querySelector("span.font-mono").textContent =
-          `1 EUR ≈ ${(1/plnToEur).toFixed(2)} PLN`;
+        document.getElementById("rateBadge").querySelector("span.font-mono").textContent = `1 EUR ≈ ${(1/plnToEur).toFixed(2)} PLN`;
       }
-    }catch(e){
+    }
+    catch(e)
+    {
       console.warn("Unable to load exchange rate, using fallback value.");
     }
   }
   window.addEventListener("load", loadExchangeRate);
 
+
   // Regime selector
   document.getElementById("regimeSelector").addEventListener("click", (e) => {
     const btn = e.target.closest(".pill");
+
     if (!btn) return;
+
     currentRegime = btn.dataset.regime;
     document.querySelectorAll("#regimeSelector .pill").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
-    if (!document.getElementById("results").classList.contains("hidden")) calculate();
   });
 
-  function fmt(n){
+
+  function fmt(n)
+  {
     return Math.round(n).toLocaleString('pl-PL');
   }
 
-  function calculate(){
+
+  function calculate()
+  {
     const gross = parseFloat(document.getElementById("gross").value);
     if (isNaN(gross)) return alert("PLEASE ENTER A VALID NUMBER.");
 
@@ -287,7 +308,7 @@
           <div class="eyebrow">Employment</div>
           ${winner === 'uop' ? `<span class="badge-tag" style="background:var(--mint-tint); color:#5EEAC5;">Higher net</span>` : ``}
         </div>
-        <div class="font-display text-lg font-semibold mb-4">Umowa o pracę</div>
+        <div class="font-display text-lg font-semibold mb-4">UoP</div>
 
         <div class="row"><span class="label">Gross</span><span class="val">${fmt(gross)} PLN</span></div>
         <div class="row"><span class="label">Deductions (~30%)</span><span class="val">− ${fmt(uopDeductions)} PLN</span></div>
@@ -345,5 +366,6 @@
     document.getElementById("results").classList.remove("hidden");
   }
 </script>
+
 </body>
 </html>
