@@ -226,9 +226,8 @@
   </div>
 
 <script>
-  let plnToEur = 0.24; // fallback value
+  let plnToEur = 0.24; // fallback value.
   let currentRegime = "ulga";
-
 
   const zusRegimes = 
   {
@@ -236,7 +235,6 @@
     maly:     { label: "Mały ZUS (6 months – 2 years)", social: 800.0, health: 0.049 },
     standard: { label: "Standard ZUS (after 2 years)", social: 1300.0, health: 0.049 }
   };
-
 
   async function loadExchangeRate()
   {
@@ -249,11 +247,12 @@
       {
         plnToEur = data.rates.EUR;
         document.getElementById("rateBadge").querySelector("span.font-mono").textContent = `1 EUR ≈ ${(1/plnToEur).toFixed(2)} PLN`;
+        console.info("PLN/EUR exchange rate retrieved successfully:", plnToEur);
       }
     }
     catch(e)
     {
-      console.warn("Unable to load exchange rate, using fallback value.");
+      console.warn("Unable to load PLN/EUR exchange rate. Using fallback value:", plnToEur);
     }
   }
   window.addEventListener("load", loadExchangeRate);
