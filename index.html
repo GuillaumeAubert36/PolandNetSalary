@@ -162,7 +162,7 @@
       </div>
       <div id="rateBadge" class="badge-tag bg-[var(--card)] border border-[var(--line-solid)] text-[var(--muted)]">
         <span class="live-dot"></span>
-        <span class="font-mono">1 EUR ≈ 4.20 PLN</span>
+        <span class="font-mono">1 EUR ≈ 4.17 PLN</span>
       </div>
     </div>
 
@@ -247,12 +247,12 @@
       {
         plnToEur = data.rates.EUR;
         document.getElementById("rateBadge").querySelector("span.font-mono").textContent = `1 EUR ≈ ${(1/plnToEur).toFixed(2)} PLN`;
-        console.info("PLN/EUR exchange rate retrieved successfully:", plnToEur);
+        console.info("PLN/EUR exchange rate retrieved successfully:", (1/plnToEur).toFixed(2));
       }
     }
     catch(e)
     {
-      console.warn("Unable to load PLN/EUR exchange rate. Using fallback value:", plnToEur);
+      console.warn("Unable to load PLN/EUR exchange rate. Using fallback value:", (1/plnToEur).toFixed(2));
     }
   }
   window.addEventListener("load", loadExchangeRate);
