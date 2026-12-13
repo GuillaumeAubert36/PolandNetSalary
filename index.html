@@ -184,7 +184,7 @@
         <div class="eyebrow mb-2">B2B — ZUS regime</div>
         <div class="flex gap-2 flex-wrap" id="regimeSelector">
           <button type="button" data-regime="ulga" class="pill active">Ulga na start · 0–6 mo</button>
-          <button type="button" data-regime="maly" class="pill">Mały ZUS · 6 mo–2 yr</button>
+          <button type="button" data-regime="maly" class="pill">Preferential ZUS · 6 mo–2 yr</button>
           <button type="button" data-regime="standard" class="pill">Standard · 2 yr+</button>
         </div>
       </div>
@@ -232,7 +232,7 @@
   const zusRegimes = 
   {
     ulga:     { label: "Ulga na start (0–6 months)", social: 0.0, health: 0.049 },
-    maly:     { label: "Mały ZUS (6 months – 2 years)", social: 800.0, health: 0.049 },
+    maly:     { label: "Preferential ZUS (6 months – 2 years)", social: 800.0, health: 0.049 },
     standard: { label: "Standard ZUS (after 2 years)", social: 1300.0, health: 0.049 }
   };
 
@@ -362,7 +362,7 @@
     });
 
     document.getElementById("info").textContent =
-      `* Estimation — exchange rate: 1 EUR = ${(1/plnToEur).toFixed(4)} PLN — accountant fee and ZUS figures indicative, verify current rates.`;
+      `* Estimation — FX: 1 EUR = ${(1/plnToEur).toFixed(4)} PLN — accountant fee and ZUS figures indicative, verify current rates.`;
 
     document.getElementById("results").classList.remove("hidden");
   }
